@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Link Puzzle Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">Number Link</h1>
+            <p class="subtitle">Connect matching numbers without crossing paths!</p>
+        </div>
+
+        <div class="controls">
+            <div class="difficulty-selector">
+                <button class="btn active" onclick="setDifficulty('easy')">Easy (5×5)</button>
+                <button class="btn" onclick="setDifficulty('medium')">Medium (6×6)</button>
+                <button class="btn" onclick="setDifficulty('hard')">Hard (7×7)</button>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <span>⏱️</span>
+                    <span id="timer">00:00</span>
+                </div>
+                <div class="stat-item">
+                    <span>🏆</span>
+                    <span id="connected">0/0 Connected</span>
+                </div>
+                <div class="stat-item">
+                    <span>📊</span>
+                    <span id="cells-filled">0/0 Cells Filled</span>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn" onclick="undo()" id="undo-btn" disabled>↶ Undo</button>
+                <button class="btn" onclick="redo()" id="redo-btn" disabled>↷ Redo</button>
+                <button class="btn" onclick="getHint()" id="hint-btn">💡 Hint (3)</button>
+                <button class="btn" onclick="showSolution()" id="solution-btn">✨ Show Solution</button>
+                <button class="btn" onclick="reset()">↻ Reset</button>
+                <button class="btn" onclick="loadNewPuzzle()">New Puzzle</button>
+            </div>
+        </div>
+
+        <div id="hint-container"></div>
+
+        <div class="grid-container">
+            <div id="grid" class="grid"></div>
+        </div>
+    </div>
+
+    <div id="win-modal" class="modal">
+        <div class="modal-content">
+            <h2 class="modal-title">🎉 Congratulations! 🎉</h2>
+            <p class="modal-text">You've successfully completed the puzzle!</p>
+            <div class="modal-stats">
+                <div class="modal-stat">
+                    <div class="modal-stat-label">Time</div>
+                    <div class="modal-stat-value" id="final-time">00:00</div>
+                </div>
+                <div class="modal-stat">
+                    <div class="modal-stat-label">Difficulty</div>
+                    <div class="modal-stat-value" id="final-difficulty">Easy</div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-primary" onclick="loadNewPuzzle(); closeModal()">Play Again</button>
+                <button class="btn" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
